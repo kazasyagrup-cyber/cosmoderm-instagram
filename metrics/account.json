@@ -862,5 +862,21 @@
   "followers": 34,
   "media_count": 233,
   "measured_at": "2026-11-28T17:53:08.508Z"
+ },
+ "2026-11-29": {
+  "reach": 15,
+  "views": 25,
+  "accounts_engaged": 1,
+  "total_interactions": 7,
+  "profile_views": 1,
+  "website_clicks": 0,
+  "likes": 7,
+  "comments": 0,
+  "shares": 0,
+  "saves": 0,
+  "replies": 0,
+  "followers": 34,
+  "media_count": 233,
+  "measured_at": "2026-11-28T19:53:13.748Z"
  }
 }
