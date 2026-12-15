@@ -685,6 +685,10 @@
   "esthederm-into-repair-50ml": {
    "ru": "• Institut Esthederm Into Repair SPF50+ 50 мл — солнцезащитный антивозрастной крем SPF50+ для лица\n   28 000 ₸ → 22 400 ₸\n   https://www.cosmoderm.kz/#esthederm-into-repair-50ml",
    "kz": "• Institut Esthederm Into Repair SPF50+ 50 мл — бетке арналған жасқа қарсы күннен қорғайтын крем SPF50+\n   28 000 ₸ → 22 400 ₸\n   https://www.cosmoderm.kz/#esthederm-into-repair-50ml"
+  },
+  "bioderma-atoderm-intensive-baume-45ml": {
+   "ru": "• Bioderma Atoderm Intensive Baume 45 мл — интенсивный бальзам для очень сухой и атопичной кожи с чувством стянутости и дискомфорта\n   2 950 ₸ → 2 360 ₸\n   https://www.cosmoderm.kz/#bioderma-atoderm-intensive-baume-45ml",
+   "kz": "• Bioderma Atoderm Intensive Baume 45 мл — тартылу және ыңғайсыздық сезімі бар өте құрғақ және атопиялық теріге арналған қарқынды бальзам\n   2 950 ₸ → 2 360 ₸\n   https://www.cosmoderm.kz/#bioderma-atoderm-intensive-baume-45ml"
   }
  },
  "files": {
@@ -1341,6 +1345,18 @@
   ],
   "kar-yb-sensibio-eye-ru.mp4": [
    "bioderma-sensibio-eye"
+  ],
+  "kar-yb-atoderm-baume45-ru.mp4": [
+   "bioderma-atoderm-intensive-baume-45ml"
+  ],
+  "kar-yb-atoderm-baume45-kz.mp4": [
+   "bioderma-atoderm-intensive-baume-45ml"
+  ],
+  "ny-10-kz.mp4": [
+   "bioderma-atoderm-intensive-baume-45ml"
+  ],
+  "ny-21-kz.mp4": [
+   "bioderma-atoderm-intensive-baume-45ml"
   ]
  }
 }
