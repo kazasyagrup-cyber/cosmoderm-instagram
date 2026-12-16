@@ -44,7 +44,7 @@ const has = (t, kws) => {
 	return kws.some((k) => (k.includes(' ') ? low.includes(k) : tk.some((w) => w.startsWith(k))));
 };
 const K = {
-	price: ['цен', 'сколько', 'стоим', 'прайс', 'баға', 'бағасы', 'қанша', 'price', 'стоит'],
+	price: ['цен', 'сколько', 'стоим', 'прайс', 'баға', 'бағасы', 'бага', 'қанша', 'канша', 'price', 'стоит'],
 	delivery: ['доставк', 'жеткіз', 'достав', 'отправ', 'жібер', 'город', 'қала', 'астан', 'шымкент', 'караганд', 'актобе', 'атырау', 'павлодар', 'усть', 'костанай', 'тараз', 'семей'],
 	order: ['заказ', 'купит', 'куплю', 'хочу', 'тапсырыс', 'алам', 'алғым', 'сатып', 'беріңіз', 'есть в наличии', 'наличи', 'бар ма'],
 	original: ['оригинал', 'подделк', 'фейк', 'түпнұсқ', 'жалған'],
@@ -55,7 +55,7 @@ const K = {
 	complaint: ['жалоб', 'шағым', 'плох', 'нашар', 'обман', 'алдау', 'не пришел', 'не пришёл', 'келмеді', 'возврат', 'қайтару', 'брак'],
 };
 export function classify(text, mediaFile) {
-	const lang = KZ.test(text) ? 'kz' : 'ru';
+	const lang = KZ.test(text) || /(^|[^\p{L}])(бага|канша)/iu.test(text) ? 'kz' : 'ru';
 	const topics = Object.entries(KB.topics).filter(([, t]) => has(text, t.kw)).map(([k]) => k);
 	const f = Object.fromEntries(Object.entries(K).map(([k, kw]) => [k, has(text, kw)]));
 	const onlyEmoji = !/[\p{L}]/u.test(text.replace(/[0-9]/g, '')) ;

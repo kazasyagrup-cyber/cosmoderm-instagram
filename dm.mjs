@@ -16,6 +16,7 @@ const ONLY = (process.env.DM_ONLY || '').replace(/^@/, '').toLowerCase();
 const ME = 'cosmoderm.kz';
 const MAX_PER_RUN = 15;
 const WINDOW_H = 23; // 24 saat sınırına pay
+const HUMAN_D = 3; // hesaptan son 3 gün içinde yazıldıysa (elle konuşma) bot karışmaz
 const statePath = 'state/dm.json';
 const state = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, 'utf8')) : {};
 const posted = fs.existsSync('state/posted.json') ? JSON.parse(fs.readFileSync('state/posted.json', 'utf8')) : {};
@@ -82,21 +83,26 @@ async function main() {
 	let n = 0;
 	for (const cv of convs) {
 		if (n >= MAX_PER_RUN) break;
-		if (state[cv.id]) continue;
 		const msgs = (cv.messages?.data || []).slice().reverse(); // eskiden yeniye
 		if (!msgs.length) continue;
-		const ours = msgs.filter((m) => m.from?.username === ME || m.from?.id === USER);
-		const theirs = msgs.filter((m) => !(m.from?.username === ME || m.from?.id === USER));
-		if (!theirs.length) continue;
+		const isMe = (m) => m.from?.username === ME || m.from?.id === USER;
+		// yalnız bizim SON mesajımızdan sonra gelenler (16.12: eski bot/yorum mesajı olan sohbetler de cevap alabilsin)
+		let cut = -1;
+		msgs.forEach((m, i) => isMe(m) && (cut = i));
+		const theirs = msgs.slice(cut + 1);
+		if (!theirs.length) continue; // son söz bizde
 		const who = theirs[0].from || {};
 		if (ONLY && (who.username || '').toLowerCase() !== ONLY) continue;
-		if (ours.length) {
-			state[cv.id] = {at: new Date().toISOString(), user: who.username, skipped: 'hesaptan zaten yazılmış'};
+		const last = theirs[theirs.length - 1];
+		if (state[cv.id]?.last === last.id || state[`__seen:${cv.id}`] === last.id) continue; // bu mesaja zaten bakıldı
+		if (state[cv.id]?.at && Date.now() - Date.parse(state[cv.id].at) < HUMAN_D * 864e5) continue; // bot yakın zamanda cevap verdi
+		if (cut >= 0 && Date.now() - Date.parse(msgs[cut].created_time) < HUMAN_D * 864e5) {
+			// hesaptan biri son 3 günde yazmış → konuşma elle sürüyor, karışma
+			state[`__seen:${cv.id}`] = last.id;
 			continue;
 		}
-		const last = theirs[theirs.length - 1];
 		if (Date.now() - Date.parse(last.created_time) > WINDOW_H * 3600e3) {
-			state[cv.id] = {at: new Date().toISOString(), user: who.username, skipped: '24 saat geçmiş'};
+			state[`__seen:${cv.id}`] = last.id; // 24 saat geçmiş — Instagram izin vermez
 			continue;
 		}
 		const text = theirs.map((m) => m.message || '').filter(Boolean).join('\n');
@@ -107,10 +113,11 @@ async function main() {
 			c.price = true;
 			c.action = 'dm';
 		}
-		const rec = {at: new Date().toISOString(), user: who.username, text: text.slice(0, 300), file: sh.file || null, action: c.action};
+		const rec = {at: new Date().toISOString(), last: last.id, user: who.username, text: text.slice(0, 300), file: sh.file || null, action: c.action};
 		if (c.action === 'notify' && (c.health || c.complaint)) {
 			await notifyOwner(`📩 CosmoDerm Instagram Direct — cevap gerekiyor\n@${who.username}: "${text.slice(0, 400)}"`);
-			state[cv.id] = {...rec, action: 'notify'};
+			state[`__seen:${cv.id}`] = last.id;
+			state[`__notify:${cv.id}`] = rec;
 			continue;
 		}
 		if (c.action !== 'dm') {
@@ -132,7 +139,11 @@ async function main() {
 		} catch (e) {
 			const k = `__err:${cv.id}`;
 			state[k] = (state[k] || 0) + 1;
-			if (state[k] >= 3) state[cv.id] = {...rec, skipped: 'error', error: String(e.message).slice(0, 300)};
+			if (state[k] >= 3) {
+				state[`__seen:${cv.id}`] = last.id;
+				state[`__error:${cv.id}`] = {...rec, error: String(e.message).slice(0, 300)};
+				delete state[k];
+			}
 			console.error('HATA:', '@' + who.username, e.message);
 		}
 	}
