@@ -50,6 +50,17 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           DRY_RUN: ${{ vars.COMMENTS_LIVE == '1' && '0' || '1' }}
         run: node comments.mjs
+      - name: Direct'e cevap ver
+        # 16.12: yalnız fiyat/sipariş soran, hesaptan hiç cevap almamış sohbetlere 1 kez. DM_LIVE=1 olana kadar DENEME (göndermez).
+        if: always()
+        continue-on-error: true
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          WA_ORDER: ${{ vars.WA_ORDER }}
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ vars.DM_LIVE == '1' && '0' || '1' }}
+        run: node dm.mjs
       # İstatistik toplama (06.10 Faz 1): gönderiler 2 saatte, Story'ler saatte bir (kendi aralığını state/insights.json'da tutar)
       - name: İstatistik topla
         if: always()

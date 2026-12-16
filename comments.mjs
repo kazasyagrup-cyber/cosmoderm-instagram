@@ -103,8 +103,8 @@ const T = {
 
 // Direct mesajı (Instagram sınırı 1000 karakter): her konu = başlık + ürünler; sığmazsa sondan ürün azalt, boş başlığı at
 const NN = '\n\n';
-export function composeDm(c, username) {
-	const t = T[c.lang];
+export function composeDm(c, username, over = {}) {
+	const t = {...T[c.lang], ...over}; // 16.12: dm.mjs Direct selamlaması/kapanışı için üzerine yazar
 	const blocks = []; // [{title, items[]}]
 	const split = (txt) => {
 		const [title, ...items] = txt.split(NN);
@@ -119,7 +119,7 @@ export function composeDm(c, username) {
 	if (c.wholesale) extra.push(t.wholesale);
 	// 07.10: WhatsApp linki EN ÜSTTE (mesaj sonu kesilince link kayboluyordu — kullanıcı şikâyeti); private reply yorum başına 1 mesaj
 	const head = t.hi(username) + '\n' + t.order;
-	const tail = [blocks.length ? t.prices : '', c.topics.length ? t.note : ''].filter(Boolean).join('\n');
+	const tail = [blocks.length ? t.prices : '', c.topics.length ? t.note : '', t.ask && !c.mediaProducts.length ? t.ask : ''].filter(Boolean).join('\n');
 	const render = () => [head, ...blocks.filter((b) => b.items.length).map((b) => [b.title, ...b.items].filter(Boolean).join(NN)), ...extra, tail].filter(Boolean).join(NN);
 	// sınır: 1000 karakter (07.10 996 karakterlik mesaj kabul edildi) → pay bırak 950; iki konu varsa dengeli kes: en uzun bloktan bir ürün çıkar
 	const LIMIT = 950;
@@ -132,7 +132,7 @@ export function composeDm(c, username) {
 	return out;
 }
 
-async function notifyOwner(text) {
+export async function notifyOwner(text) {
 	const key = process.env.CALLMEBOT_KEY;
 	const phone = process.env.NOTIFY_PHONE;
 	if (DRY) return console.log('DRY bildirim:', text);
