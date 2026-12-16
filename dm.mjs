@@ -16,6 +16,7 @@ const ONLY = (process.env.DM_ONLY || '').replace(/^@/, '').toLowerCase();
 const ME = 'cosmoderm.kz';
 const MAX_PER_RUN = 15;
 const WINDOW_H = 23; // 24 saat sınırına pay
+const BOT_RE = /^(Здравствуйте|Сәлеметсіз бе)(, [^!]*)?! 🤍/;
 const HUMAN_D = 3; // hesaptan son 3 gün içinde yazıldıysa (elle konuşma) bot karışmaz
 const statePath = 'state/dm.json';
 const state = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, 'utf8')) : {};
@@ -96,7 +97,9 @@ async function main() {
 		const last = theirs[theirs.length - 1];
 		if (state[cv.id]?.last === last.id || state[`__seen:${cv.id}`] === last.id) continue; // bu mesaja zaten bakıldı
 		if (state[cv.id]?.at && Date.now() - Date.parse(state[cv.id].at) < HUMAN_D * 864e5) continue; // bot yakın zamanda cevap verdi
-		if (cut >= 0 && Date.now() - Date.parse(msgs[cut].created_time) < HUMAN_D * 864e5) {
+		// botların kendi mesajları (selamlamadan tanınır) «elle konuşma» sayılmaz
+		const human = msgs.filter((m) => isMe(m) && !BOT_RE.test(m.message || '')).pop();
+		if (human && Date.now() - Date.parse(human.created_time) < HUMAN_D * 864e5) {
 			// hesaptan biri son 3 günde yazmış → konuşma elle sürüyor, karışma
 			state[`__seen:${cv.id}`] = last.id;
 			continue;
