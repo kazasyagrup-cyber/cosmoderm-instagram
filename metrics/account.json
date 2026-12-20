@@ -1200,11 +1200,11 @@
   "measured_at": "2026-12-19T17:53:42.760Z"
  },
  "2026-12-20": {
-  "reach": 7487,
-  "views": 10640,
+  "reach": 7527,
+  "views": 10729,
   "accounts_engaged": 26,
   "total_interactions": 34,
-  "profile_views": 191,
+  "profile_views": 192,
   "website_clicks": 13,
   "likes": 17,
   "comments": 5,
@@ -1213,6 +1213,6 @@
   "replies": 0,
   "followers": 90,
   "media_count": 317,
-  "measured_at": "2026-12-19T23:53:56.572Z"
+  "measured_at": "2026-12-20T01:53:47.254Z"
  }
 }
