@@ -1312,19 +1312,19 @@
   "measured_at": "2026-12-26T17:53:28.218Z"
  },
  "2026-12-27": {
-  "reach": 5554,
-  "views": 7190,
-  "accounts_engaged": 10,
-  "total_interactions": 23,
-  "profile_views": 83,
-  "website_clicks": 5,
-  "likes": 5,
-  "comments": 2,
+  "reach": 1760,
+  "views": 2067,
+  "accounts_engaged": 2,
+  "total_interactions": 2,
+  "profile_views": 13,
+  "website_clicks": 0,
+  "likes": 0,
+  "comments": 0,
   "shares": 0,
-  "saves": 15,
+  "saves": 2,
   "replies": 0,
   "followers": 115,
   "media_count": 349,
-  "measured_at": "2026-12-27T07:53:46.919Z"
+  "measured_at": "2026-12-27T09:53:23.691Z"
  }
 }
