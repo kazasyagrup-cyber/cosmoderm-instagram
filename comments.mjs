@@ -14,7 +14,12 @@ const WA = (process.env.WA_ORDER || '77087685328').replace(/\D/g, '');
 const ME = 'cosmoderm.kz';
 const MAX_PER_RUN = 15;
 const MAX_AGE_D = 7; // private reply yalnız 7 gün içinde mümkün
-const KB = JSON.parse(fs.readFileSync('replies.json', 'utf8'));
+// 29.12.2026 kullanıcı: 01.01.2027 00:00 (Almatı) itibarıyla kod КРАСОТА, −15%. replies.json fiyatları −20% ile yazılı → o tarihten sonra burada yeniden hesaplanır.
+const PROMO = Date.now() >= Date.parse('2027-01-01T00:00:00+05:00') ? {code: 'КРАСОТА', pct: 15} : {code: 'НОВЫЙГОД', pct: 20};
+const fmtT = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const KB = JSON.parse(
+	fs.readFileSync('replies.json', 'utf8').replace(/(\d{1,3}(?: \d{3})*) ₸ → \d{1,3}(?: \d{3})* ₸/g, (_, p) => `${p} ₸ → ${fmtT(Math.round((+p.replace(/ /g, '') * (100 - PROMO.pct)) / 100))} ₸`),
+);
 const statePath = 'state/comments.json';
 const state = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, 'utf8')) : {};
 const posted = fs.existsSync('state/posted.json') ? JSON.parse(fs.readFileSync('state/posted.json', 'utf8')) : {};
@@ -73,7 +78,7 @@ export function classify(text, mediaFile) {
 const T = {
 	ru: {
 		hi: (u) => `Здравствуйте${u ? ', ' + u : ''}! 🤍 Спасибо за комментарий.`,
-		prices: 'Цены: обычная → с промокодом НОВЫЙГОД (−20%). Промокод — специальное предложение для заказов на сайте cosmoderm.kz и в WhatsApp. Удобнее Kaspi? Мы есть и там — по ценам Kaspi: kaspi.kz/shop/m/15383076/products/',
+		prices: `Цены: обычная → с промокодом ${PROMO.code} (−${PROMO.pct}%). Промокод — специальное предложение для заказов на сайте cosmoderm.kz и в WhatsApp. Удобнее Kaspi? Мы есть и там — по ценам Kaspi: kaspi.kz/shop/m/15383076/products/`,
 		order: `Заказ в WhatsApp: https://wa.me/${WA}`,
 		delivery: 'Доставка по всему Казахстану (CDEK, Yandex Go), 1–5 дней. В среднем 1 500 ₸ по Алматы и 2 500 ₸ в другие города — точная стоимость при подтверждении заказа.',
 		original: 'Только оригинальная продукция Bioderma и Institut Esthederm (группа NAOS, Франция).',
@@ -87,7 +92,7 @@ const T = {
 	},
 	kz: {
 		hi: (u) => `Сәлеметсіз бе${u ? ', ' + u : ''}! 🤍 Пікіріңізге рахмет.`,
-		prices: 'Бағалар: қалыпты → НОВЫЙГОД промокодымен (−20%). Промокод — cosmoderm.kz сайты мен WhatsApp арқылы тапсырыстарға арналған арнайы ұсыныс. Kaspi ыңғайлы ма? Біз онда да бармыз — Kaspi бағаларымен: kaspi.kz/shop/m/15383076/products/',
+		prices: `Бағалар: қалыпты → ${PROMO.code} промокодымен (−${PROMO.pct}%). Промокод — cosmoderm.kz сайты мен WhatsApp арқылы тапсырыстарға арналған арнайы ұсыныс. Kaspi ыңғайлы ма? Біз онда да бармыз — Kaspi бағаларымен: kaspi.kz/shop/m/15383076/products/`,
 		order: `Тапсырыс WhatsApp арқылы: https://wa.me/${WA}`,
 		delivery: 'Қазақстан бойынша жеткізу (CDEK, Yandex Go), 1–5 күн. Алматы бойынша орташа 1 500 ₸, басқа қалаларға 2 500 ₸ — нақты құны тапсырысты растағанда.',
 		original: 'Тек түпнұсқа Bioderma және Institut Esthederm өнімдері (NAOS тобы, Франция).',
