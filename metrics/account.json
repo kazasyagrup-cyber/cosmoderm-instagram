@@ -1360,19 +1360,19 @@
   "measured_at": "2026-12-29T17:53:14.602Z"
  },
  "2026-12-30": {
-  "reach": 6424,
-  "views": 8320,
-  "accounts_engaged": 8,
-  "total_interactions": 9,
-  "profile_views": 93,
+  "reach": 6765,
+  "views": 8724,
+  "accounts_engaged": 10,
+  "total_interactions": 10,
+  "profile_views": 106,
   "website_clicks": 6,
-  "likes": 4,
+  "likes": 5,
   "comments": 0,
   "shares": 1,
-  "saves": 2,
+  "saves": 3,
   "replies": 0,
   "followers": 120,
-  "media_count": 361,
-  "measured_at": "2026-12-30T09:53:11.481Z"
+  "media_count": 362,
+  "measured_at": "2026-12-30T11:53:11.329Z"
  }
 }
