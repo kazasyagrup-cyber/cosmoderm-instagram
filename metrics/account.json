@@ -1390,5 +1390,21 @@
   "followers": 121,
   "media_count": 368,
   "measured_at": "2026-12-31T17:53:09.258Z"
+ },
+ "2027-01-01": {
+  "reach": 9437,
+  "views": 13668,
+  "accounts_engaged": 20,
+  "total_interactions": 21,
+  "profile_views": 101,
+  "website_clicks": 10,
+  "likes": 13,
+  "comments": 0,
+  "shares": 1,
+  "saves": 3,
+  "replies": 0,
+  "followers": 121,
+  "media_count": 368,
+  "measured_at": "2026-12-31T19:53:09.402Z"
  }
 }
